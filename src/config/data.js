@@ -69,16 +69,6 @@ export const portfolioData = {
         github: "#"
       },
       {
-        title: "Este Portfolio · Pipeline CI/CD",
-        live: true,
-        type: "DevOps · Deploy automatizado",
-        description: "Cada push a main dispara un workflow de GitHub Actions que instala dependencias, compila el sitio con Vite inyectando las credenciales como secrets y lo publica en GitHub Pages, sin pasos manuales.",
-        problemSolved: "Deploys reproducibles y sin intervención: las claves nunca quedan en el repositorio y cualquier cambio queda online en minutos con trazabilidad completa en el historial del pipeline.",
-        tags: ["GitHub Actions", "CI/CD", "GitHub Pages", "Secrets Management", "Vite", "React"],
-        link: "https://github.com/nolasko7",
-        github: "#"
-      },
-      {
         title: "App de Gestión de Stock",
         video: almacenVideo,
         videoClass: "object-contain",
@@ -219,16 +209,6 @@ export const portfolioData = {
         description: "Appointment system with a WhatsApp bot used by a real hair salon. I owned it end to end: the app, Docker containers, the CI/CD pipeline with GitHub Actions, and Cloudflare.",
         problemSolved: "The business takes bookings 24/7 with no human intervention, and every change reaches production automatically through the pipeline — no manual deploys, no downtime.",
         tags: ["Docker", "Github Actions", "Cloudflare", "CI/CD", "Node.js", "Next.js", "WhatsApp API", "PostgreSQL", "MySQL"],
-        link: "https://github.com/nolasko7",
-        github: "#"
-      },
-      {
-        title: "This Portfolio · CI/CD Pipeline",
-        live: true,
-        type: "DevOps · Automated deploy",
-        description: "Every push to main triggers a GitHub Actions workflow that installs dependencies, builds the site with Vite injecting credentials as secrets, and publishes it to GitHub Pages — no manual steps.",
-        problemSolved: "Reproducible, hands-off deploys: keys never live in the repository, and any change goes live in minutes with full traceability in the pipeline history.",
-        tags: ["GitHub Actions", "CI/CD", "GitHub Pages", "Secrets Management", "Vite", "React"],
         link: "https://github.com/nolasko7",
         github: "#"
       },

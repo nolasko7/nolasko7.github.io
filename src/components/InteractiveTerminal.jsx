@@ -119,7 +119,7 @@ const InteractiveTerminal = ({ isOpen, onClose, data, language, setLanguage, isD
         if (arg !== 'ps') { print(t.notFound(cmd), 'err'); break; }
         print(<span className="text-stone-500">{pad('NAME', 34)}{pad('IMAGE', 26)}STATUS</span>);
         projects.forEach((p) => {
-          const inProd = p.live || /producci|production/i.test(p.type);
+          const inProd = /producci|production/i.test(p.type);
           print(<>{pad(p.title, 34)}{pad(p.tags.slice(0, 2).join('+').toLowerCase(), 26)}<span className={inProd ? 'text-green-400' : 'text-stone-500'}>{inProd ? 'Up (in production)' : 'Exited (0)'}</span></>);
         });
         break;
