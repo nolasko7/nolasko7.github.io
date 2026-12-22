@@ -548,7 +548,7 @@ function App() {
 
       {/* Certifications Section */}
       <section id="certificaciones" className="py-12 sm:py-24 px-6 max-w-[900px] mx-auto">
-        <SectionHeader number="02.5" title={sections.certificationsTitle} />
+        <SectionHeader number="03" title={sections.certificationsTitle} />
         <div className="grid md:grid-cols-2 gap-6">
           {certifications.map((cert, index) => (
             <div
@@ -575,7 +575,7 @@ function App() {
 
       {/* Sobre Mí Section */}
       <section id="sobre-mi" className="py-12 sm:py-24 px-6 max-w-[900px] mx-auto reveal">
-        <SectionHeader number="03" title={sections.aboutTitle} />
+        <SectionHeader number="05" title={sections.aboutTitle} />
         <div className="grid md:grid-cols-2 gap-16 items-start">
           <div className="space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 text-xs font-mono text-green-800 dark:text-green-500 mb-2">

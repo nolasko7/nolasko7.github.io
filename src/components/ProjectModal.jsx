@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
 const ProjectModal = ({ project, isOpen, onClose, language }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
+  const videoRef = useRef(null);
 
   const minSwipeDistance = 50;
 
@@ -33,33 +34,66 @@ const ProjectModal = ({ project, isOpen, onClose, language }) => {
     setCurrentImageIndex(0);
   }, [project]);
 
-  // Lock body scroll when modal is open
+  // Pause video when modal closes or user switches browser tabs
+  useEffect(() => {
+    if (!isOpen && videoRef.current) {
+      videoRef.current.pause();
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.hidden && videoRef.current) {
+        videoRef.current.pause();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
+
+  // Lock body scroll & handle Escape key when modal is open
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e) => {
+        if (e.key === 'Escape') onClose();
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = '';
+        window.removeEventListener('keydown', handleKeyDown);
+      };
     } else {
       document.body.style.overflow = '';
     }
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!project) return null;
 
   const images = project.images || [];
+  const slides = [
+    ...(images.length > 0 ? [{ type: 'image', src: images[0] }] : []),
+    ...(project.modalVideo ? [{ type: 'video', src: project.modalVideo }] : []),
+    ...images.slice(1).map((src) => ({ type: 'image', src })),
+  ];
+  const currentSlide = slides[currentImageIndex];
 
   const handleNext = () => {
-    if (isAnimating) return;
+    if (isAnimating || slides.length <= 1) return;
     setIsAnimating(true);
-    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    setCurrentImageIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
     setTimeout(() => setIsAnimating(false), 300);
   };
 
   const handlePrev = () => {
-    if (isAnimating) return;
+    if (isAnimating || slides.length <= 1) return;
     setIsAnimating(true);
-    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    setCurrentImageIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
     setTimeout(() => setIsAnimating(false), 300);
   };
 
@@ -108,16 +142,27 @@ const ProjectModal = ({ project, isOpen, onClose, language }) => {
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
           >
-            {images.length > 0 ? (
+            {slides.length > 0 && currentSlide ? (
               <>
-                <img 
-                  src={images[currentImageIndex]} 
-                  alt={`${project.title} screenshot ${currentImageIndex + 1}`}
-                  className="w-full h-full object-contain bg-black/5 dark:bg-transparent transition-opacity duration-300"
-                />
+                {currentSlide.type === 'video' ? (
+                  <video
+                    ref={videoRef}
+                    key={currentSlide.src}
+                    src={currentSlide.src}
+                    controls
+                    playsInline
+                    className="w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <img 
+                    src={currentSlide.src} 
+                    alt={`${project.title} screenshot ${currentImageIndex + 1}`}
+                    className="w-full h-full object-contain bg-black/5 dark:bg-transparent transition-opacity duration-300"
+                  />
+                )}
                 
                 {/* Carousel Controls Overlay */}
-                {images.length > 1 && (
+                {slides.length > 1 && (
                   <>
                     <button 
                       onClick={handlePrev}
@@ -133,13 +178,13 @@ const ProjectModal = ({ project, isOpen, onClose, language }) => {
                     </button>
 
                     {/* Dots */}
-                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-50/50 dark:bg-black/50 backdrop-blur-md border border-white/10">
-                      {images.map((_, idx) => (
+                    <div className={`absolute ${currentSlide.type === 'video' ? 'top-4' : 'bottom-4'} left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-50/50 dark:bg-black/50 backdrop-blur-md border border-white/10`}>
+                      {slides.map((slide, idx) => (
                         <button
                           key={idx}
                           onClick={() => handleDotClick(idx)}
-                          className={`w-2 h-2 rounded-full transition-all duration-300 ${currentImageIndex === idx ? 'w-6 bg-green-600 dark:bg-green-500' : 'bg-stone-400 dark:bg-stone-500 hover:bg-stone-600 dark:hover:bg-stone-300'}`}
-                          aria-label={`Go to slide ${idx + 1}`}
+                          className={`h-2 rounded-full transition-all duration-300 ${currentImageIndex === idx ? 'w-6 bg-green-600 dark:bg-green-500' : 'w-2 bg-stone-400 dark:bg-stone-500 hover:bg-stone-600 dark:hover:bg-stone-300'}`}
+                          aria-label={slide.type === 'video' ? `Go to video slide ${idx + 1}` : `Go to slide ${idx + 1}`}
                         />
                       ))}
                     </div>

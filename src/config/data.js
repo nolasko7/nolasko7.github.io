@@ -1,6 +1,7 @@
 import courtixVideo from '../assets/Video Courtix.mp4';
 import peluqueriaVideo from '../assets/TurnosPeluqueria.mp4';
 import almacenVideo from '../assets/Mi Almacen.mp4';
+import nasaVideo from '../assets/NasaCitax2026.mp4';
 
 import courtixImg0 from '../assets/Courtix0.png';
 import courtixImg1 from '../assets/Courtix1.png';
@@ -20,18 +21,20 @@ import almacenImg1 from '../assets/Almacen1.png';
 import almacenImg2 from '../assets/Almacen2.png';
 import almacenImg3 from '../assets/Almacen3.png';
 
-import nasaCert from '../assets/CertificadoNASA.jpg';
+import nasaGlobalNominee from '../assets/CertificadoNASAGlobalNominee.jpg';
+import nasaCitaxMap from '../assets/NasaCitaxMap.png';
+import nasaCitaxCalendar from '../assets/NasaCitaxCalendar.png';
+import nasaCitaxAnomaly from '../assets/NasaCitaxAnomaly.png';
+import nasaCitaxDocs from '../assets/NasaCitaxDocs.png';
 import googleCyberCert from '../assets/GoogleCybersecurityCert.png';
 import googleCyberCertNew from '../assets/GoogleCybersecurityCertNew.png';
-import rainImg0 from '../assets/willitrain0.png';
-import rainImg1 from '../assets/willitrain1.png';
 
 export const portfolioData = {
   es: {
     personalInfo: {
       name: "Valentin",
       role: "DevOps & Cloud · Software Developer",
-      currentStatus: "2026 · Próximo Analista en Sistemas · Preparando AWS SAA-C03",
+      currentStatus: "Analista en Sistemas · Terminando Ingeniería en Sistemas · Preparando AWS SAA-C03",
       description: "DevOps & Cloud Engineer de Villa Mercedes, Argentina. Construyo, despliego y opero mis propios proyectos en producción — contenedores con Docker, pipelines de CI/CD con GitHub Actions y Cloudflare — usados por clientes reales.",
       email: "valentin.nolasco123123@gmail.com", 
       github: "https://github.com/nolasko7", 
@@ -82,12 +85,13 @@ export const portfolioData = {
       },
       {
         title: "NASA Space Apps Challenge",
-        images: [nasaCert, rainImg0, rainImg1],
-        type: "Hackathon Internacional · 2025",
-        description: "Participación en el hackathon más grande del mundo organizado por la NASA, ESA y otras agencias espaciales. Desarrollamos 'Will it rain', una solución para la predicción y visualización meteorológica.",
+        images: [nasaGlobalNominee, nasaCitaxMap, nasaCitaxCalendar, nasaCitaxAnomaly, nasaCitaxDocs],
+        modalVideo: nasaVideo,
+        type: "Nominado Global · Hackathon Internacional · 2025–2026",
+        description: "Nominado Global (2026) en el hackathon más grande del mundo organizado por la NASA, ESA y otras agencias espaciales. También participé en 2025 desarrollando 'Will it rain', una solución para la predicción y visualización meteorológica.",
         problemSolved: "Desarrollo de una solución tecnológica grupal bajo presión de tiempo, enfocada en el trabajo colaborativo, la resolución de problemas complejos y la comunicación efectiva en un equipo internacional.",
-        tags: ["NASA API", "Data Visualization", "Teamwork", "Problem Solving"],
-        link: "https://github.com/nolasko7",
+        tags: ["Nominado Global", "NASA API", "Data Visualization", "Teamwork", "Problem Solving"],
+        link: "https://nasaspaceappscitax.app/",
         github: "#"
       }
     ],
@@ -153,7 +157,7 @@ export const portfolioData = {
       problemSolved: "El Problema Resuelto",
       skillsTitle: "Habilidades Técnicas",
       aboutTitle: "Sobre Mí",
-      aboutP1: "Soy desarrollador de software de Villa Mercedes, Argentina. Estoy por recibirme de Analista en Sistemas y terminando mi carrera como Ingeniero en Sistemas. Me especializo en construir productos que resuelven problemas reales: sistemas de turnos, automatizaciones con WhatsApp y aplicaciones móviles que la gente usa todos los días.",
+      aboutP1: "Soy Analista en Sistemas y desarrollador de software de Villa Mercedes, Argentina, actualmente terminando Ingeniería en Sistemas. Me especializo en construir productos que resuelven problemas reales: sistemas de turnos, automatizaciones con WhatsApp y aplicaciones móviles que la gente usa todos los días.",
       aboutP2: "Algunos de mis proyectos están en producción y los usan clientes reales. Eso me enseñó más que cualquier curso — a tomar decisiones bajo presión, a priorizar lo que funciona y a iterar rápido cuando algo falla.",
       aboutP3: "Hoy enfoco mi carrera en DevOps y Cloud: me estoy preparando para la certificación AWS Solutions Architect Associate y ya automatizo el build y deploy de mis proyectos con Docker y GitHub Actions. Mi base en ciberseguridad (Certificado de Google y labs de SOC en TryHackMe) me ayuda a pensar la infraestructura con seguridad desde el diseño: mínimo privilegio, monitoreo y análisis de logs.",
       aboutBadge: "DevOps · Cloud",
@@ -175,7 +179,7 @@ export const portfolioData = {
     personalInfo: {
       name: "Valentin",
       role: "DevOps & Cloud · AWS · Software Developer",
-      currentStatus: "2026 · Systems Analyst — graduating soon · Preparing AWS SAA-C03",
+      currentStatus: "Systems Analyst · Finishing Systems Engineering · Preparing AWS SAA-C03",
       description: "DevOps & Cloud Engineer from Villa Mercedes, Argentina. I build, deploy and run my own projects in production — Docker containers, CI/CD pipelines with GitHub Actions and Cloudflare — used by real clients.",
       email: "valentin.nolasco123123@gmail.com", 
       github: "https://github.com/nolasko7", 
@@ -226,12 +230,13 @@ export const portfolioData = {
       },
       {
         title: "NASA Space Apps Challenge",
-        images: [nasaCert, rainImg0, rainImg1],
-        type: "International Hackathon · 2025",
-        description: "Participation in the world's largest hackathon organized by NASA, ESA, and other space agencies. We developed 'Will it rain', a solution for weather prediction and visualization.",
+        images: [nasaGlobalNominee, nasaCitaxMap, nasaCitaxCalendar, nasaCitaxAnomaly, nasaCitaxDocs],
+        modalVideo: nasaVideo,
+        type: "Global Nominee · International Hackathon · 2025–2026",
+        description: "Global Nominee (2026) in the world's largest hackathon organized by NASA, ESA, and other space agencies. Also participated in 2025 developing 'Will it rain', a solution for weather prediction and visualization.",
         problemSolved: "Developed a group technological solution under time pressure, focusing on collaborative work, complex problem solving, and effective communication in an international team.",
-        tags: ["NASA API", "Data Visualization", "Teamwork", "Problem Solving"],
-        link: "https://github.com/nolasko7",
+        tags: ["Global Nominee", "NASA API", "Data Visualization", "Teamwork", "Problem Solving"],
+        link: "https://nasaspaceappscitax.app/",
         github: "#"
       }
     ],
@@ -297,7 +302,7 @@ export const portfolioData = {
       problemSolved: "The Problem Solved",
       skillsTitle: "Technical Skills",
       aboutTitle: "About Me",
-      aboutP1: "I am a Software Developer from Villa Mercedes, Argentina. I am about to graduate as a Systems Analyst and finishing my degree as a Systems Engineer. I specialize in building products that solve real problems: appointment systems, WhatsApp automations, and mobile applications that people use every day.",
+      aboutP1: "I am a Systems Analyst and Software Developer from Villa Mercedes, Argentina, currently finishing my Systems Engineering degree. I specialize in building products that solve real problems: appointment systems, WhatsApp automations, and mobile applications that people use every day.",
       aboutP2: "Some of my projects are in production and used by real clients. That taught me more than any course — how to make decisions under pressure, prioritize what works, and iterate fast when something fails.",
       aboutP3: "Today my career is focused on DevOps and Cloud: I'm preparing for the AWS Solutions Architect Associate certification and I already automate the build and deploy of my projects with Docker and GitHub Actions. My cybersecurity background (Google's Certificate and SOC labs on TryHackMe) helps me design infrastructure with security in mind: least privilege, monitoring and log analysis.",
       aboutBadge: "DevOps · Cloud",

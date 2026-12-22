@@ -20,12 +20,14 @@ jobs:
           node-version: 20
 
       - run: npm install
-      - run: npm run build
+      - run: VITE_DEPLOY_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ") npm run build
         env:
           VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID || vars.VITE_EMAILJS_SERVICE_ID }}
           VITE_EMAILJS_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_TEMPLATE_ID || vars.VITE_EMAILJS_TEMPLATE_ID }}
           VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY || vars.VITE_EMAILJS_PUBLIC_KEY }}
           VITE_CAPTCHA_SITE_KEY: ${{ secrets.VITE_CAPTCHA_SITE_KEY || vars.VITE_CAPTCHA_SITE_KEY }}
+          VITE_DEPLOY_SHA: ${{ github.sha }}
+          VITE_DEPLOY_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

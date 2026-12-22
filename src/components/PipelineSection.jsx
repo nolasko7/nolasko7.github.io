@@ -2,6 +2,55 @@ import { useEffect, useRef, useState } from 'react';
 import SectionHeader from './SectionHeader';
 
 const REPO = 'nolasko7/nolasko7.github.io';
+const CACHE_KEY = `gh_last_run_${REPO}`;
+const CACHE_TTL_MS = 15 * 60 * 1000;
+
+const BUILD_RUN =
+  import.meta.env.VITE_DEPLOY_SHA && import.meta.env.VITE_DEPLOY_TIME
+    ? {
+        conclusion: 'success',
+        updated_at: import.meta.env.VITE_DEPLOY_TIME,
+        head_sha: import.meta.env.VITE_DEPLOY_SHA,
+        html_url:
+          import.meta.env.VITE_DEPLOY_RUN_URL ||
+          `https://github.com/${REPO}/actions`,
+      }
+    : null;
+
+let inFlightRunPromise = null;
+
+const fetchLastRunCached = () => {
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (raw) {
+      const { ts, run } = JSON.parse(raw);
+      if (Date.now() - ts < CACHE_TTL_MS) return Promise.resolve(run);
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  if (!inFlightRunPromise) {
+    inFlightRunPromise = fetch(
+      `https://api.github.com/repos/${REPO}/actions/runs?per_page=1&branch=main`
+    )
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((data) => {
+        const run = data.workflow_runs?.[0] || null;
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), run }));
+        } catch {
+          // ignore storage errors
+        }
+        return run;
+      })
+      .finally(() => {
+        inFlightRunPromise = null;
+      });
+  }
+
+  return inFlightRunPromise;
+};
 
 const texts = {
   es: {
@@ -18,6 +67,7 @@ const texts = {
     lastDeploy: 'Último deploy',
     running: 'En ejecución',
     viewRun: 'Ver run en GitHub',
+    viewWorkflow: 'Ver workflow en GitHub',
   },
   en: {
     title: 'How this site gets deployed',
@@ -33,6 +83,7 @@ const texts = {
     lastDeploy: 'Last deploy',
     running: 'Running',
     viewRun: 'View run on GitHub',
+    viewWorkflow: 'View workflow on GitHub',
   },
 };
 
@@ -49,7 +100,7 @@ const timeAgo = (date, language) => {
 const PipelineSection = ({ language }) => {
   const t = texts[language];
   const [activeStage, setActiveStage] = useState(-1);
-  const [lastRun, setLastRun] = useState(null);
+  const [lastRun, setLastRun] = useState(BUILD_RUN);
   const sectionRef = useRef(null);
   const totalSteps = t.stages.length + 1; // stages + "live"
 
@@ -75,15 +126,19 @@ const PipelineSection = ({ language }) => {
     };
   }, [totalSteps]);
 
-  // Real status of the last deploy (public API, no token). Hidden if it fails.
+  // Use build-time deploy metadata in production (0 API calls, no rate limit).
+  // Fallback to cached GitHub API only in local dev when build metadata is absent.
   useEffect(() => {
-    fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=1&branch=main`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((data) => {
-        const run = data.workflow_runs?.[0];
-        if (run) setLastRun(run);
+    if (BUILD_RUN) return;
+    let active = true;
+    fetchLastRunCached()
+      .then((run) => {
+        if (active && run) setLastRun(run);
       })
       .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   const isLive = activeStage >= t.stages.length;
@@ -95,7 +150,7 @@ const PipelineSection = ({ language }) => {
 
   return (
     <section id="pipeline" ref={sectionRef} className="py-12 sm:py-24 px-6 max-w-[900px] mx-auto">
-      <SectionHeader number="02.7" title={t.title} />
+      <SectionHeader number="04" title={t.title} />
       <p className="font-light leading-relaxed mb-12 max-w-xl -mt-8">{t.subtitle}</p>
 
       <div className="reveal relative rounded-2xl border border-stone-200/50 dark:border-stone-800/60 bg-white/60 dark:bg-[#0a0a08]/60 backdrop-blur-sm p-6 sm:p-10 overflow-hidden">
@@ -152,7 +207,7 @@ const PipelineSection = ({ language }) => {
             <span className="font-mono text-sm text-dark">{t.live} · nolasko7.github.io</span>
           </div>
 
-          {lastRun && (
+          {lastRun ? (
             <a
               href={lastRun.html_url}
               target="_blank"
@@ -165,6 +220,16 @@ const PipelineSection = ({ language }) => {
               </span>
               <span>{t.lastDeploy}: {timeAgo(runInProgress ? lastRun.run_started_at : lastRun.updated_at, language)}</span>
               <span className="px-1.5 py-0.5 rounded bg-stone-100 dark:bg-stone-800/80">{lastRun.head_sha.slice(0, 7)}</span>
+              <span className="group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          ) : (
+            <a
+              href={`https://github.com/${REPO}/actions`}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 font-mono text-xs text-stone-500 hover:text-green-700 dark:hover:text-green-400 transition-colors"
+            >
+              <span>{t.viewWorkflow}</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
             </a>
           )}
