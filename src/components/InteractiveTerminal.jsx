@@ -142,7 +142,7 @@ const InteractiveTerminal = ({ isOpen, onClose, data, language, setLanguage, isD
       }
       case 'cv':
         print(t.cvLinks);
-        [[personalInfo.cvDeveloperLabel, personalInfo.cvDeveloperUrl], [personalInfo.cvCybersecurityLabel, personalInfo.cvCybersecurityUrl]].forEach(([label, url]) =>
+        [[personalInfo.cvDevOpsEsLabel, personalInfo.cvDevOpsEsUrl], [personalInfo.cvDevOpsEnLabel, personalInfo.cvDevOpsEnUrl]].forEach(([label, url]) =>
           print(<a href={url} download className="text-sky-400 underline hover:text-sky-300">↓ {label}</a>)
         );
         break;
