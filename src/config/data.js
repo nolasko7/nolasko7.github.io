@@ -28,13 +28,14 @@ import nasaCitaxAnomaly from '../assets/NasaCitaxAnomaly.png';
 import nasaCitaxDocs from '../assets/NasaCitaxDocs.png';
 import googleCyberCert from '../assets/GoogleCybersecurityCert.png';
 import googleCyberCertNew from '../assets/GoogleCybersecurityCertNew.png';
+import awsSaaBadge from '../assets/AwsSaaC03Badge.png';
 
 export const portfolioData = {
   es: {
     personalInfo: {
       name: "Valentin",
       role: "DevOps & Cloud · Software Developer",
-      currentStatus: "Analista en Sistemas · Terminando Ingeniería en Sistemas · Preparando AWS SAA-C03",
+      currentStatus: "Analista en Sistemas · Terminando Ingeniería en Sistemas · AWS Certified Solutions Architect",
       description: "DevOps & Cloud Engineer de Villa Mercedes, Argentina. Construyo, despliego y opero mis propios proyectos en producción — contenedores con Docker, pipelines de CI/CD con GitHub Actions y Cloudflare — usados por clientes reales.",
       email: "valentin.nolasco123123@gmail.com", 
       github: "https://github.com/nolasko7", 
@@ -109,21 +110,13 @@ export const portfolioData = {
     certifications: [
       {
         title: "AWS Certified Solutions Architect – Associate (SAA-C03)",
-        issuer: "Amazon Web Services",
-        date: "En preparación",
-        status: "in_progress",
-        icon: "cloud",
-        description: "Diseño de arquitecturas en AWS resilientes, seguras, de alto rendimiento y costo-eficientes: EC2, S3, VPC, IAM, RDS, CloudFront, Route 53 y el Well-Architected Framework."
-      },
-      {
-        title: "TryHackMe SOC Level 1",
-        issuer: "TryHackMe",
-        date: "2026",
-        status: "discontinued",
-        progress: 50,
-        icon: "shield",
-        verifyUrl: "https://tryhackme.com/p/nolasko7",
-        description: "Avancé el 50% del path práctico de analista SOC (triage de alertas, análisis de logs, SIEM y respuesta ante incidentes) antes de reorientar mi carrera hacia DevOps / Cloud."
+        issuer: "Amazon Web Services Training and Certification",
+        date: "Diciembre 2026 – Diciembre 2029",
+        status: "completed",
+        image: awsSaaBadge,
+        images: [awsSaaBadge],
+        verifyUrl: "https://www.credly.com/badges/5278c8ea-8c9f-4cdf-b862-f00ff51fafc4/public_url",
+        description: "Certificación oficial de AWS que valida el diseño de arquitecturas en la nube resilientes, seguras, de alto rendimiento y costo-eficientes: EC2, S3, VPC, IAM, RDS, CloudFront, Route 53 y el Well-Architected Framework."
       },
       {
         title: "Google Cybersecurity Professional Certificate (v.2)",
@@ -134,6 +127,16 @@ export const portfolioData = {
         images: [googleCyberCertNew, googleCyberCert],
         verifyUrl: "https://www.credly.com/go/rEaI6RrH",
         description: "Certificado profesional de 8 cursos que cubre fundamentos de ciberseguridad, gestión de riesgos, seguridad de redes, herramientas SIEM, detección de amenazas, scripting con Python y Linux, y respuesta ante incidentes según el framework NIST."
+      },
+      {
+        title: "TryHackMe SOC Level 1",
+        issuer: "TryHackMe",
+        date: "2026",
+        status: "discontinued",
+        progress: 50,
+        icon: "shield",
+        verifyUrl: "https://tryhackme.com/p/nolasko7",
+        description: "Avancé el 50% del path práctico de analista SOC (triage de alertas, análisis de logs, SIEM y respuesta ante incidentes) antes de reorientar mi carrera hacia DevOps / Cloud."
       }
     ],
     nav: {
@@ -159,7 +162,7 @@ export const portfolioData = {
       aboutTitle: "Sobre Mí",
       aboutP1: "Soy Analista en Sistemas y desarrollador de software de Villa Mercedes, Argentina, actualmente terminando Ingeniería en Sistemas. Me especializo en construir productos que resuelven problemas reales: sistemas de turnos, automatizaciones con WhatsApp y aplicaciones móviles que la gente usa todos los días.",
       aboutP2: "Algunos de mis proyectos están en producción y los usan clientes reales. Eso me enseñó más que cualquier curso — a tomar decisiones bajo presión, a priorizar lo que funciona y a iterar rápido cuando algo falla.",
-      aboutP3: "Hoy enfoco mi carrera en DevOps y Cloud: me estoy preparando para la certificación AWS Solutions Architect Associate y ya automatizo el build y deploy de mis proyectos con Docker y GitHub Actions. Mi base en ciberseguridad (Certificado de Google y labs de SOC en TryHackMe) me ayuda a pensar la infraestructura con seguridad desde el diseño: mínimo privilegio, monitoreo y análisis de logs.",
+      aboutP3: "Hoy enfoco mi carrera en DevOps y Cloud: soy AWS Certified Solutions Architect – Associate (SAA-C03) y automatizo el build y deploy de mis proyectos con Docker y GitHub Actions. Mi base en ciberseguridad (Certificado de Google y labs de SOC en TryHackMe) me ayuda a pensar la infraestructura con seguridad desde el diseño: mínimo privilegio, monitoreo y análisis de logs.",
       aboutBadge: "DevOps · Cloud",
       certificationsTitle: "Certificaciones",
       certCompleted: "Completado",
@@ -179,7 +182,7 @@ export const portfolioData = {
     personalInfo: {
       name: "Valentin",
       role: "DevOps & Cloud · AWS · Software Developer",
-      currentStatus: "Systems Analyst · Finishing Systems Engineering · Preparing AWS SAA-C03",
+      currentStatus: "Systems Analyst · Finishing Systems Engineering · AWS Certified Solutions Architect",
       description: "DevOps & Cloud Engineer from Villa Mercedes, Argentina. I build, deploy and run my own projects in production — Docker containers, CI/CD pipelines with GitHub Actions and Cloudflare — used by real clients.",
       email: "valentin.nolasco123123@gmail.com", 
       github: "https://github.com/nolasko7", 
@@ -254,21 +257,13 @@ export const portfolioData = {
     certifications: [
       {
         title: "AWS Certified Solutions Architect – Associate (SAA-C03)",
-        issuer: "Amazon Web Services",
-        date: "In preparation",
-        status: "in_progress",
-        icon: "cloud",
-        description: "Designing resilient, secure, high-performing and cost-optimized architectures on AWS: EC2, S3, VPC, IAM, RDS, CloudFront, Route 53 and the Well-Architected Framework."
-      },
-      {
-        title: "TryHackMe SOC Level 1",
-        issuer: "TryHackMe",
-        date: "2026",
-        status: "discontinued",
-        progress: 50,
-        icon: "shield",
-        verifyUrl: "https://tryhackme.com/p/nolasko7",
-        description: "Completed 50% of the hands-on SOC analyst path (alert triage, log analysis, SIEM and incident response) before refocusing my career on DevOps / Cloud."
+        issuer: "Amazon Web Services Training and Certification",
+        date: "December 2026 – December 2029",
+        status: "completed",
+        image: awsSaaBadge,
+        images: [awsSaaBadge],
+        verifyUrl: "https://www.credly.com/badges/5278c8ea-8c9f-4cdf-b862-f00ff51fafc4/public_url",
+        description: "Official AWS certification validating the design of resilient, secure, high-performing and cost-optimized cloud architectures: EC2, S3, VPC, IAM, RDS, CloudFront, Route 53 and the Well-Architected Framework."
       },
       {
         title: "Google Cybersecurity Professional Certificate (v.2)",
@@ -279,6 +274,16 @@ export const portfolioData = {
         images: [googleCyberCertNew, googleCyberCert],
         verifyUrl: "https://www.credly.com/go/rEaI6RrH",
         description: "An 8-course professional certificate covering cybersecurity fundamentals, risk management, network security, SIEM tools, threat detection, Python and Linux scripting, and incident response following the NIST framework."
+      },
+      {
+        title: "TryHackMe SOC Level 1",
+        issuer: "TryHackMe",
+        date: "2026",
+        status: "discontinued",
+        progress: 50,
+        icon: "shield",
+        verifyUrl: "https://tryhackme.com/p/nolasko7",
+        description: "Completed 50% of the hands-on SOC analyst path (alert triage, log analysis, SIEM and incident response) before refocusing my career on DevOps / Cloud."
       }
     ],
     nav: {
@@ -304,7 +309,7 @@ export const portfolioData = {
       aboutTitle: "About Me",
       aboutP1: "I am a Systems Analyst and Software Developer from Villa Mercedes, Argentina, currently finishing my Systems Engineering degree. I specialize in building products that solve real problems: appointment systems, WhatsApp automations, and mobile applications that people use every day.",
       aboutP2: "Some of my projects are in production and used by real clients. That taught me more than any course — how to make decisions under pressure, prioritize what works, and iterate fast when something fails.",
-      aboutP3: "Today my career is focused on DevOps and Cloud: I'm preparing for the AWS Solutions Architect Associate certification and I already automate the build and deploy of my projects with Docker and GitHub Actions. My cybersecurity background (Google's Certificate and SOC labs on TryHackMe) helps me design infrastructure with security in mind: least privilege, monitoring and log analysis.",
+      aboutP3: "Today my career is focused on DevOps and Cloud: I am an AWS Certified Solutions Architect – Associate (SAA-C03) and I automate the build and deploy of my projects with Docker and GitHub Actions. My cybersecurity background (Google's Certificate and SOC labs on TryHackMe) helps me design infrastructure with security in mind: least privilege, monitoring and log analysis.",
       aboutBadge: "DevOps · Cloud",
       certificationsTitle: "Certifications",
       certCompleted: "Completed",
