@@ -26,6 +26,9 @@ import nasaCitaxMap from '../assets/NasaCitaxMap.png';
 import nasaCitaxCalendar from '../assets/NasaCitaxCalendar.png';
 import nasaCitaxAnomaly from '../assets/NasaCitaxAnomaly.png';
 import nasaCitaxDocs from '../assets/NasaCitaxDocs.png';
+import acortadorGrafana from '../assets/AcortadorGrafana.jpg';
+import acortadorArch from '../assets/AcortadorArch.svg';
+import acortadorApp from '../assets/AcortadorApp.jpg';
 import googleCyberCert from '../assets/GoogleCybersecurityCert.png';
 import googleCyberCertNew from '../assets/GoogleCybersecurityCertNew.png';
 import awsSaaBadge from '../assets/AwsSaaC03Badge.png';
@@ -50,6 +53,16 @@ export const portfolioData = {
       cvSelectTitle: "Seleccionar CV"
     },
     projects: [
+      {
+        title: "Plataforma Cloud-Native en Kubernetes con Terraform",
+        images: [acortadorGrafana, acortadorArch, acortadorApp],
+        type: "Infraestructura IaC · Kubernetes · Observabilidad",
+        description: "Acortador de URLs (FastAPI, PostgreSQL, Redis y worker asíncrono) desplegado de cero con un solo terraform apply en dev y prod: HPA (2 a 6 pods en ~10s), StatefulSet con volumen persistente, observabilidad con Prometheus/Grafana e IaC de 21 recursos AWS (EKS, RDS, ElastiCache, ECR, SQS).",
+        problemSolved: "Automatiza por completo el aprovisionamiento del cluster, la plataforma y la app sin pasos manuales, con auto-escalado por carga, recuperación ante caídas sin pérdida de clicks y pipeline CI E2E en GitHub Actions.",
+        tags: ["Terraform", "Kubernetes", "Docker", "Prometheus", "Grafana", "GitHub Actions", "FastAPI", "Redis", "PostgreSQL"],
+        link: "https://github.com/nolasko7/acortadorURL",
+        github: "https://github.com/nolasko7/acortadorURL"
+      },
       {
         title: "Sistema de Reservas de Cancha",
         video: courtixVideo,
@@ -97,9 +110,9 @@ export const portfolioData = {
       }
     ],
     skills: [
-      { name: "AWS / EC2 / S3 / IAM / VPC / CloudFront / Route 53", subtitle: "Cloud (AWS)" },
+      { name: "AWS / EC2 / EKS / S3 / IAM / VPC / RDS / CloudFront / Route 53 / Terraform", subtitle: "Cloud (AWS)" },
       { name: "GitHub Actions / Jenkins / Pipelines / Secrets / Deploy automático", subtitle: "CI/CD" },
-      { name: "Docker / Docker Compose / Cloudflare", subtitle: "Containers" },
+      { name: "Kubernetes / Docker / Docker Compose / Cloudflare / Prometheus / Grafana", subtitle: "Containers" },
       { name: "Node.js / Express / REST APIs / WebSockets", subtitle: "Backend APIs" },
       { name: "React / Next.js / Tailwind CSS", subtitle: "Frontend" },
       { name: "PostgreSQL / MySQL / SQL", subtitle: "Database" },
@@ -198,6 +211,16 @@ export const portfolioData = {
     },
     projects: [
       {
+        title: "Cloud-Native Platform on Kubernetes with Terraform",
+        images: [acortadorGrafana, acortadorArch, acortadorApp],
+        type: "IaC Infrastructure · Kubernetes · Observability",
+        description: "URL shortener (FastAPI, PostgreSQL, Redis, and async worker) provisioned from scratch with a single terraform apply across dev and prod: HPA autoscaling (2 to 6 pods in ~10s), StatefulSet with persistent storage, Prometheus/Grafana observability, and AWS IaC for 21 resources (EKS, RDS, ElastiCache, ECR, SQS).",
+        problemSolved: "Fully automates cluster, platform, and application provisioning with zero manual steps, load-driven autoscaling, self-healing with zero click loss, and a full E2E CI pipeline in GitHub Actions.",
+        tags: ["Terraform", "Kubernetes", "Docker", "Prometheus", "Grafana", "GitHub Actions", "FastAPI", "Redis", "PostgreSQL"],
+        link: "https://github.com/nolasko7/acortadorURL",
+        github: "https://github.com/nolasko7/acortadorURL"
+      },
+      {
         title: "Court Reservation System",
         video: courtixVideo,
         images: [courtixImg0, courtixImg1, courtixImg2, courtixImg3, courtixImg4],
@@ -244,9 +267,9 @@ export const portfolioData = {
       }
     ],
     skills: [
-      { name: "AWS / EC2 / S3 / IAM / VPC / CloudFront / Route 53", subtitle: "Cloud (AWS)" },
+      { name: "AWS / EC2 / EKS / S3 / IAM / VPC / RDS / CloudFront / Route 53 / Terraform", subtitle: "Cloud (AWS)" },
       { name: "GitHub Actions / Jenkins / Pipelines / Secrets / Automated Deploy", subtitle: "CI/CD" },
-      { name: "Docker / Docker Compose / Cloudflare", subtitle: "Containers" },
+      { name: "Kubernetes / Docker / Docker Compose / Cloudflare / Prometheus / Grafana", subtitle: "Containers" },
       { name: "Node.js / Express / REST APIs / WebSockets", subtitle: "Backend APIs" },
       { name: "React / Next.js / Tailwind CSS", subtitle: "Frontend" },
       { name: "PostgreSQL / MySQL / SQL", subtitle: "Database" },
